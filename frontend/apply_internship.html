@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Internship - Smart Internship & Placement Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap me-2"></i>
+                Placement System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="student_registration.html">Student Registration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="company_registration.html">Company Registration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="apply_internship.html">Apply Internship</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin_dashboard.html">Admin Dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="h2 mb-0">
+                        <i class="fas fa-paper-plane me-2"></i>
+                        Apply for Internship
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Login Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="card shadow">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="mb-0">
+                                <i class="fas fa-sign-in-alt me-2"></i>
+                                Student Login
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="studentLoginForm">
+                                <div class="mb-3">
+                                    <label for="studentEmail" class="form-label">Email Address *</label>
+                                    <input type="email" class="form-control" id="studentEmail" name="studentEmail" required>
+                                    <div class="invalid-feedback">
+                                        Please provide your registered email address.
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="studentId" class="form-label">Student ID *</label>
+                                    <input type="number" class="form-control" id="studentId" name="studentId" required>
+                                    <div class="invalid-feedback">
+                                        Please provide your student ID.
+                                    </div>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-warning">
+                                        <i class="fas fa-sign-in-alt me-2"></i>
+                                        Login to Apply
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Available Internships Section (Hidden initially) -->
+    <section class="py-5" id="internshipsSection" style="display: none;">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>
+                            <i class="fas fa-briefcase me-2"></i>
+                            Available Internships
+                        </h2>
+                        <div>
+                            <span class="badge bg-success me-2">
+                                <i class="fas fa-user me-1"></i>
+                                <span id="studentInfo"></span>
+                            </span>
+                            <button class="btn btn-sm btn-outline-danger" onclick="logout()">
+                                <i class="fas fa-sign-out-alt me-1"></i>
+                                Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h6 class="card-title">Filter Internships</h6>
+                            <div class="row g-3">
+                                <div class="col-md-3">
+                                    <select class="form-select" id="companyFilter">
+                                        <option value="">All Companies</option>
+                                        <option value="1">Microsoft</option>
+                                        <option value="2">Google</option>
+                                        <option value="3">Amazon</option>
+                                        <option value="4">TCS</option>
+                                        <option value="5">Infosys</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" id="typeFilter">
+                                        <option value="">All Types</option>
+                                        <option value="Full-time">Full-time</option>
+                                        <option value="Part-time">Part-time</option>
+                                        <option value="Remote">Remote</option>
+                                        <option value="Hybrid">Hybrid</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <select class="form-select" id="cgpaFilter">
+                                        <option value="">All CGPA Requirements</option>
+                                        <option value="6">6.0 and above</option>
+                                        <option value="7">7.0 and above</option>
+                                        <option value="8">8.0 and above</option>
+                                        <option value="9">9.0 and above</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <button class="btn btn-primary w-100" onclick="filterInternships()">
+                                        <i class="fas fa-filter me-2"></i>
+                                        Apply Filters
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Internship Cards -->
+            <div class="row g-4" id="internshipCards">
+                <!-- Internship Card 1 -->
+                <div class="col-lg-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-primary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">Software Developer Intern</h6>
+                                <span class="badge bg-light text-dark">Microsoft</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <span class="badge bg-info me-2">
+                                    <i class="fas fa-clock me-1"></i>Full-time
+                                </span>
+                                <span class="badge bg-success me-2">
+                                    <i class="fas fa-chart-line me-1"></i>Min CGPA: 7.5
+                                </span>
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-calendar me-1"></i>3 months
+                                </span>
+                            </div>
+                            <p class="card-text">Develop software applications using modern technologies. Work on real-world projects and learn from industry experts.</p>
+                            <div class="mb-3">
+                                <strong>Skills Required:</strong> Java, Python, Web Development
+                            </div>
+                            <div class="mb-3">
+                                <strong>Stipend:</strong> ₹15,000/month
+                            </div>
+                            <div class="mb-3">
+                                <strong>Location:</strong> Redmond, USA
+                            </div>
+                            <div class="mb-3">
+                                <strong>Deadline:</strong> 2024-03-15
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-primary w-100" onclick="applyForInternship(1, 'Software Developer Intern')">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internship Card 2 -->
+                <div class="col-lg-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-success text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">Data Science Intern</h6>
+                                <span class="badge bg-light text-dark">Google</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <span class="badge bg-info me-2">
+                                    <i class="fas fa-clock me-1"></i>Full-time
+                                </span>
+                                <span class="badge bg-success me-2">
+                                    <i class="fas fa-chart-line me-1"></i>Min CGPA: 8.0
+                                </span>
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-calendar me-1"></i>6 months
+                                </span>
+                            </div>
+                            <p class="card-text">Work on data analysis and machine learning projects. Analyze large datasets and build predictive models.</p>
+                            <div class="mb-3">
+                                <strong>Skills Required:</strong> Python, Machine Learning, Statistics
+                            </div>
+                            <div class="mb-3">
+                                <strong>Stipend:</strong> ₹20,000/month
+                            </div>
+                            <div class="mb-3">
+                                <strong>Location:</strong> Mountain View, USA
+                            </div>
+                            <div class="mb-3">
+                                <strong>Deadline:</strong> 2024-03-20
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-success w-100" onclick="applyForInternship(2, 'Data Science Intern')">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internship Card 3 -->
+                <div class="col-lg-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-warning text-dark">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">Cloud Computing Intern</h6>
+                                <span class="badge bg-light text-dark">Amazon</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <span class="badge bg-info me-2">
+                                    <i class="fas fa-clock me-1"></i>Remote
+                                </span>
+                                <span class="badge bg-success me-2">
+                                    <i class="fas fa-chart-line me-1"></i>Min CGPA: 7.0
+                                </span>
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-calendar me-1"></i>3 months
+                                </span>
+                            </div>
+                            <p class="card-text">Learn and work on AWS cloud services. Deploy and manage cloud infrastructure for enterprise applications.</p>
+                            <div class="mb-3">
+                                <strong>Skills Required:</strong> AWS, Cloud Computing, Networking
+                            </div>
+                            <div class="mb-3">
+                                <strong>Stipend:</strong> ₹18,000/month
+                            </div>
+                            <div class="mb-3">
+                                <strong>Location:</strong> Remote
+                            </div>
+                            <div class="mb-3">
+                                <strong>Deadline:</strong> 2024-03-25
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-warning w-100" onclick="applyForInternship(3, 'Cloud Computing Intern')">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internship Card 4 -->
+                <div class="col-lg-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-info text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">Web Development Intern</h6>
+                                <span class="badge bg-light text-dark">TCS</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <span class="badge bg-info me-2">
+                                    <i class="fas fa-clock me-1"></i>Hybrid
+                                </span>
+                                <span class="badge bg-success me-2">
+                                    <i class="fas fa-chart-line me-1"></i>Min CGPA: 6.5
+                                </span>
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-calendar me-1"></i>2 months
+                                </span>
+                            </div>
+                            <p class="card-text">Build responsive web applications using modern frameworks. Work on both frontend and backend development.</p>
+                            <div class="mb-3">
+                                <strong>Skills Required:</strong> HTML, CSS, JavaScript, React
+                            </div>
+                            <div class="mb-3">
+                                <strong>Stipend:</strong> ₹12,000/month
+                            </div>
+                            <div class="mb-3">
+                                <strong>Location:</strong> Mumbai, India
+                            </div>
+                            <div class="mb-3">
+                                <strong>Deadline:</strong> 2024-03-10
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-info w-100" onclick="applyForInternship(4, 'Web Development Intern')">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Internship Card 5 -->
+                <div class="col-lg-6">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-header bg-secondary text-white">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6 class="mb-0">Business Analyst Intern</h6>
+                                <span class="badge bg-light text-dark">Infosys</span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <span class="badge bg-info me-2">
+                                    <i class="fas fa-clock me-1"></i>Full-time
+                                </span>
+                                <span class="badge bg-success me-2">
+                                    <i class="fas fa-chart-line me-1"></i>Min CGPA: 7.0
+                                </span>
+                                <span class="badge bg-warning">
+                                    <i class="fas fa-calendar me-1"></i>3 months
+                                </span>
+                            </div>
+                            <p class="card-text">Analyze business requirements and create solutions. Work with stakeholders to understand business needs.</p>
+                            <div class="mb-3">
+                                <strong>Skills Required:</strong> Business Analysis, Communication, Excel
+                            </div>
+                            <div class="mb-3">
+                                <strong>Stipend:</strong> ₹10,000/month
+                            </div>
+                            <div class="mb-3">
+                                <strong>Location:</strong> Bangalore, India
+                            </div>
+                            <div class="mb-3">
+                                <strong>Deadline:</strong> 2024-03-18
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn btn-secondary w-100" onclick="applyForInternship(5, 'Business Analyst Intern')">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                Apply Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Application Modal -->
+    <div class="modal fade" id="applicationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-paper-plane me-2"></i>
+                        Apply for Internship
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="applicationForm">
+                        <div class="mb-3">
+                            <label class="form-label">Internship Position</label>
+                            <input type="text" class="form-control" id="modalInternshipRole" readonly>
+                        </div>
+                        <div class="mb-3">
+                            <label for="coverLetter" class="form-label">Cover Letter *</label>
+                            <textarea class="form-control" id="coverLetter" name="coverLetter" rows="4" required
+                                      placeholder="Explain why you are interested in this internship and why you would be a good fit..."></textarea>
+                            <div class="invalid-feedback">
+                                Please provide a cover letter.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="resume" class="form-label">Upload Resume *</label>
+                            <input type="file" class="form-control" id="resume" name="resume" accept=".pdf,.doc,.docx" required>
+                            <div class="form-text">Upload your updated resume (PDF, DOC, DOCX - Max 2MB)</div>
+                            <div class="invalid-feedback">
+                                Please upload your resume.
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="availability" class="form-label">Availability Start Date *</label>
+                            <input type="date" class="form-control" id="availability" name="availability" required>
+                            <div class="invalid-feedback">
+                                        Please provide your availability start date.
+                            </div>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="confirmApplication" required>
+                            <label class="form-check-label" for="confirmApplication">
+                                I confirm that all information provided is accurate and I meet the eligibility criteria *
+                            </label>
+                            <div class="invalid-feedback">
+                                You must confirm the accuracy of information.
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="submitApplication()">
+                        <i class="fas fa-paper-plane me-2"></i>
+                        Submit Application
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Application Submitted!
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-check-circle fa-4x text-success mb-3"></i>
+                    <h6>Your application has been submitted successfully!</h6>
+                    <p class="mb-0">Application ID: <strong id="applicationId"></strong></p>
+                    <p>You will be notified about the status of your application.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="viewApplications()">View My Applications</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="text-center">
+                <p>&copy; 2024 Smart Internship & Placement Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/apply_internship.js"></script>
+</body>
+</html>

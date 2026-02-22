@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Internship & Placement Management System - Railway Deployment</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <style>
+        .deployment-status {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+        .test-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        .status-success { background-color: #28a745; }
+        .status-warning { background-color: #ffc107; }
+        .status-error { background-color: #dc3545; }
+        .status-info { background-color: #17a2b8; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap me-2"></i>
+                Smart Placement System
+            </a>
+            <span class="navbar-text">
+                <span class="badge bg-success">Railway Deployment</span>
+            </span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="deployment-status text-center">
+            <h1><i class="fas fa-train me-3"></i>Railway.app Deployment Status</h1>
+            <p class="lead">Smart Internship & Placement Management System</p>
+            <div id="db-status" class="mt-3">
+                <span class="status-indicator status-warning"></span>
+                <span>Checking database connection...</span>
+            </div>
+        </div>
+
+        <!-- Database Connection Test -->
+        <div class="test-section">
+            <h3><i class="fas fa-database me-2"></i>Database Connection Test</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <h5>Railway MySQL Configuration:</h5>
+                    <ul class="list-unstyled">
+                        <li><strong>Host:</strong> centerbeam.proxy.rlwy.net</li>
+                        <li><strong>Port:</strong> 26616</li>
+                        <li><strong>Database:</strong> railway</li>
+                        <li><strong>User:</strong> root</li>
+                        <li><strong>Password:</strong> ••••••••••••••••</li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <h5>Connection Status:</h5>
+                    <div id="connection-results">
+                        <button class="btn btn-primary" onclick="testDatabaseConnection()">
+                            <i class="fas fa-plug me-2"></i>Test Connection
+                        </button>
+                        <div id="connection-output" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PL/SQL Procedures Test -->
+        <div class="test-section">
+            <h3><i class="fas fa-code me-2"></i>PL/SQL Procedures Test</h3>
+            <div class="row">
+                <div class="col-md-4">
+                    <button class="btn btn-success w-100 mb-2" onclick="testRegisterStudent()">
+                        <i class="fas fa-user-plus me-2"></i>Test RegisterStudent
+                    </button>
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-info w-100 mb-2" onclick="testApplyInternship()">
+                        <i class="fas fa-briefcase me-2"></i>Test ApplyInternship
+                    </button>
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-warning w-100 mb-2" onclick="testTotalSelected()">
+                        <i class="fas fa-chart-bar me-2"></i>Test TotalSelected
+                    </button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <button class="btn btn-secondary w-100 mb-2" onclick="testGetApplications()">
+                        <i class="fas fa-list me-2"></i>Test GetApplications
+                    </button>
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-danger w-100 mb-2" onclick="testProcessApplications()">
+                        <i class="fas fa-cogs me-2"></i>Test ProcessApps
+                    </button>
+                </div>
+                <div class="col-md-4">
+                    <button class="btn btn-dark w-100 mb-2" onclick="testSafeDelete()">
+                        <i class="fas fa-trash me-2"></i>Test SafeDelete
+                    </button>
+                </div>
+            </div>
+            <div id="procedure-output" class="mt-3"></div>
+        </div>
+
+        <!-- API Endpoints Test -->
+        <div class="test-section">
+            <h3><i class="fas fa-network-wired me-2"></i>API Endpoints Test</h3>
+            <div class="row">
+                <div class="col-md-3">
+                    <button class="btn btn-outline-primary w-100 mb-2" onclick="testAPI('/api/students')">
+                        <i class="fas fa-users me-2"></i>Get Students
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-outline-success w-100 mb-2" onclick="testAPI('/api/companies')">
+                        <i class="fas fa-building me-2"></i>Get Companies
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-outline-info w-100 mb-2" onclick="testAPI('/api/internships')">
+                        <i class="fas fa-briefcase me-2"></i>Get Internships
+                    </button>
+                </div>
+                <div class="col-md-3">
+                    <button class="btn btn-outline-warning w-100 mb-2" onclick="testAPI('/api/applications')">
+                        <i class="fas fa-file-alt me-2"></i>Get Applications
+                    </button>
+                </div>
+            </div>
+            <div id="api-output" class="mt-3"></div>
+        </div>
+
+        <!-- Deployment Instructions -->
+        <div class="test-section">
+            <h3><i class="fas fa-rocket me-2"></i>Deployment Instructions</h3>
+            <div class="alert alert-info">
+                <h5><i class="fas fa-info-circle me-2"></i>Ready for Railway Deployment!</h5>
+                <p>All files are configured with your Railway credentials. Follow these steps:</p>
+                <ol>
+                    <li><strong>Install Git:</strong> <a href="https://git-scm.com/download/win" target="_blank">Download Git</a></li>
+                    <li><strong>Create GitHub Repository:</strong> Go to <a href="https://github.com" target="_blank">GitHub</a></li>
+                    <li><strong>Push Code:</strong> Use the commands in the command section below</li>
+                    <li><strong>Deploy to Railway:</strong> Go to <a href="https://railway.app" target="_blank">Railway.app</a></li>
+                    <li><strong>Initialize Database:</strong> Run the SQL script in Railway MySQL console</li>
+                </ol>
+            </div>
+            
+            <h5>Git Commands:</h5>
+            <div class="bg-dark text-white p-3 rounded">
+                <code>
+                    cd "Smart Internship & Placement Management System"<br>
+                    git init<br>
+                    git add .<br>
+                    git commit -m "Ready for Railway deployment"<br>
+                    git remote add origin https://github.com/YOUR_USERNAME/placement-system.git<br>
+                    git branch -M main<br>
+                    git push -u origin main
+                </code>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white text-center py-3 mt-5">
+        <div class="container">
+            <p>&copy; 2024 Smart Internship & Placement Management System - Railway Deployment</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/database-connection.js"></script>
+    
+    <script>
+        // Test functions
+        async function testDatabaseConnection() {
+            const output = document.getElementById('connection-output');
+            const statusDiv = document.getElementById('db-status');
+            
+            output.innerHTML = '<div class="spinner-border text-primary" role="status"></div> Testing connection...';
+            
+            try {
+                const response = await fetch('/api/test-connection', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({})
+                });
+                
+                const result = await response.json();
+                
+                if (result.success) {
+                    output.innerHTML = `
+                        <div class="alert alert-success">
+                            <i class="fas fa-check-circle me-2"></i>
+                            <strong>Connection Successful!</strong><br>
+                            Database: ${result.config.database}<br>
+                            Host: ${result.config.host}
+                        </div>
+                    `;
+                    statusDiv.innerHTML = '<span class="status-indicator status-success"></span><span>Database Connected</span>';
+                } else {
+                    throw new Error(result.error);
+                }
+            } catch (error) {
+                output.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Connection Failed!</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+                statusDiv.innerHTML = '<span class="status-indicator status-error"></span><span>Connection Failed</span>';
+            }
+        }
+
+        async function testRegisterStudent() {
+            await testProcedure('RegisterStudent', ['Test Student', 'test@example.com', 8.5, 'Computer Science']);
+        }
+
+        async function testApplyInternship() {
+            await testProcedure('ApplyInternship', [1, 1]);
+        }
+
+        async function testTotalSelected() {
+            await testQuery('SELECT TotalSelectedStudents() as total');
+        }
+
+        async function testGetApplications() {
+            await testProcedure('GetStudentApplications', [1]);
+        }
+
+        async function testProcessApplications() {
+            await testProcedure('ProcessApplications', []);
+        }
+
+        async function testSafeDelete() {
+            await testProcedure('SafeStudentDelete', [999]); // Test with non-existent ID
+        }
+
+        async function testProcedure(procedure, params) {
+            const output = document.getElementById('procedure-output');
+            
+            output.innerHTML = `
+                <div class="spinner-border text-primary" role="status"></div>
+                Testing ${procedure}...
+            `;
+            
+            try {
+                const response = await fetch('/api/execute-procedure', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        procedure: procedure,
+                        parameters: params
+                    })
+                });
+                
+                const result = await response.json();
+                
+                output.innerHTML = `
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <strong>${procedure} - Success!</strong><br>
+                        <pre>${JSON.stringify(result, null, 2)}</pre>
+                    </div>
+                `;
+            } catch (error) {
+                output.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>${procedure} - Failed!</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        async function testQuery(query) {
+            const output = document.getElementById('procedure-output');
+            
+            output.innerHTML = `
+                <div class="spinner-border text-primary" role="status"></div>
+                Testing query...
+            `;
+            
+            try {
+                const response = await fetch('/api/execute-query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        query: query
+                    })
+                });
+                
+                const result = await response.json();
+                
+                output.innerHTML = `
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <strong>Query - Success!</strong><br>
+                        <pre>${JSON.stringify(result, null, 2)}</pre>
+                    </div>
+                `;
+            } catch (error) {
+                output.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Query - Failed!</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        async function testAPI(endpoint) {
+            const output = document.getElementById('api-output');
+            
+            output.innerHTML = `
+                <div class="spinner-border text-primary" role="status"></div>
+                Testing ${endpoint}...
+            `;
+            
+            try {
+                const response = await fetch(endpoint);
+                const result = await response.json();
+                
+                output.innerHTML = `
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-2"></i>
+                        <strong>${endpoint} - Success!</strong><br>
+                        Records: ${result.data ? result.data.length : 0}<br>
+                        <pre>${JSON.stringify(result, null, 2)}</pre>
+                    </div>
+                `;
+            } catch (error) {
+                output.innerHTML = `
+                    <div class="alert alert-danger">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>${endpoint} - Failed!</strong><br>
+                        ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // Auto-test on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(testDatabaseConnection, 1000);
+        });
+    </script>
+</body>
+</html>

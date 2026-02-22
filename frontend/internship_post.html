@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Internship - Smart Internship & Placement Management System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <i class="fas fa-graduation-cap me-2"></i>
+                Placement System
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="student_registration.html">Student Registration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="company_registration.html">Company Registration</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="apply_internship.html">Apply Internship</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="admin_dashboard.html">Admin Dashboard</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="bg-light py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-12">
+                    <h1 class="h2 mb-0">
+                        <i class="fas fa-briefcase me-2"></i>
+                        Post Internship Opportunity
+                    </h1>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Internship Posting Form -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card shadow">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-plus-circle me-2"></i>
+                                Create New Internship Posting
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="internshipPostingForm">
+                                <div class="row g-3">
+                                    <!-- Company Selection -->
+                                    <div class="col-12">
+                                        <h6 class="text-info mb-3">
+                                            <i class="fas fa-building me-2"></i>
+                                            Company Information
+                                        </h6>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="companyId" class="form-label">Select Company *</label>
+                                        <select class="form-select" id="companyId" name="companyId" required>
+                                            <option value="">Select Your Company</option>
+                                            <option value="1">Microsoft</option>
+                                            <option value="2">Google</option>
+                                            <option value="3">Amazon</option>
+                                            <option value="4">TCS</option>
+                                            <option value="5">Infosys</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Please select your company.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="department" class="form-label">Department *</label>
+                                        <input type="text" class="form-control" id="department" name="department" required
+                                               placeholder="e.g., Engineering, Marketing, HR">
+                                        <div class="invalid-feedback">
+                                            Please provide the department.
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Internship Details -->
+                                    <div class="col-12">
+                                        <h6 class="text-info mb-3 mt-4">
+                                            <i class="fas fa-briefcase me-2"></i>
+                                            Internship Details
+                                        </h6>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="role" class="form-label">Internship Role *</label>
+                                        <input type="text" class="form-control" id="role" name="role" required
+                                               placeholder="e.g., Software Developer Intern">
+                                        <div class="invalid-feedback">
+                                            Please provide the internship role.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="internshipType" class="form-label">Internship Type *</label>
+                                        <select class="form-select" id="internshipType" name="internshipType" required>
+                                            <option value="">Select Type</option>
+                                            <option value="Full-time">Full-time</option>
+                                            <option value="Part-time">Part-time</option>
+                                            <option value="Remote">Remote</option>
+                                            <option value="Hybrid">Hybrid</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Please select internship type.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="duration" class="form-label">Duration *</label>
+                                        <select class="form-select" id="duration" name="duration" required>
+                                            <option value="">Select Duration</option>
+                                            <option value="1 month">1 Month</option>
+                                            <option value="2 months">2 Months</option>
+                                            <option value="3 months">3 Months</option>
+                                            <option value="6 months">6 Months</option>
+                                            <option value="1 year">1 Year</option>
+                                            <option value="Flexible">Flexible</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Please select duration.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="minCgpa" class="form-label">Minimum CGPA Required *</label>
+                                        <input type="number" class="form-control" id="minCgpa" name="minCgpa" 
+                                               min="0" max="10" step="0.01" required>
+                                        <div class="form-text">Enter minimum CGPA out of 10.00</div>
+                                        <div class="invalid-feedback">
+                                            CGPA must be between 0.00 and 10.00.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="positions" class="form-label">Number of Positions *</label>
+                                        <input type="number" class="form-control" id="positions" name="positions" 
+                                               min="1" required>
+                                        <div class="invalid-feedback">
+                                            Please provide number of positions.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="stipend" class="form-label">Stipend (Monthly)</label>
+                                        <input type="number" class="form-control" id="stipend" name="stipend" 
+                                               min="0" placeholder="e.g., 15000">
+                                        <div class="form-text">Enter amount in INR (optional)</div>
+                                    </div>
+                                    
+                                    <!-- Requirements and Skills -->
+                                    <div class="col-12">
+                                        <h6 class="text-info mb-3 mt-4">
+                                            <i class="fas fa-list-check me-2"></i>
+                                            Requirements & Skills
+                                        </h6>
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <label for="description" class="form-label">Job Description *</label>
+                                        <textarea class="form-control" id="description" name="description" rows="4" required
+                                                  placeholder="Provide detailed description of the internship role, responsibilities, and what the intern will learn..."></textarea>
+                                        <div class="invalid-feedback">
+                                            Please provide job description.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="requiredSkills" class="form-label">Required Skills *</label>
+                                        <textarea class="form-control" id="requiredSkills" name="requiredSkills" rows="3" required
+                                                  placeholder="e.g., Java, Python, SQL, Communication skills..."></textarea>
+                                        <div class="invalid-feedback">
+                                            Please provide required skills.
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="preferredSkills" class="form-label">Preferred Skills</label>
+                                        <textarea class="form-control" id="preferredSkills" name="preferredSkills" rows="3"
+                                                  placeholder="e.g., AWS, Docker, Machine Learning..."></textarea>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="eligibleBranches" class="form-label">Eligible Branches *</label>
+                                        <div class="form-check-group">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="Computer Science" id="cs" name="eligibleBranches">
+                                                <label class="form-check-label" for="cs">Computer Science</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="Information Technology" id="it" name="eligibleBranches">
+                                                <label class="form-check-label" for="it">Information Technology</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="Electronics" id="electronics" name="eligibleBranches">
+                                                <label class="form-check-label" for="electronics">Electronics</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="Electrical" id="electrical" name="eligibleBranches">
+                                                <label class="form-check-label" for="electrical">Electrical</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="Mechanical" id="mechanical" name="eligibleBranches">
+                                                <label class="form-check-label" for="mechanical">Mechanical</label>
+                                            </div>
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" value="Civil" id="civil" name="eligibleBranches">
+                                                <label class="form-check-label" for="civil">Civil</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="applicationDeadline" class="form-label">Application Deadline *</label>
+                                        <input type="date" class="form-control" id="applicationDeadline" name="applicationDeadline" required>
+                                        <div class="invalid-feedback">
+                                            Please provide application deadline.
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Additional Information -->
+                                    <div class="col-12">
+                                        <h6 class="text-info mb-3 mt-4">
+                                            <i class="fas fa-info-circle me-2"></i>
+                                            Additional Information
+                                        </h6>
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="location" class="form-label">Work Location</label>
+                                        <input type="text" class="form-control" id="location" name="location" 
+                                               placeholder="e.g., Bangalore, Mumbai, Remote">
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="contactPerson" class="form-label">Contact Person</label>
+                                        <input type="text" class="form-control" id="contactPerson" name="contactPerson" 
+                                               placeholder="Name of contact person">
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="contactEmail" class="form-label">Contact Email</label>
+                                        <input type="email" class="form-control" id="contactEmail" name="contactEmail" 
+                                               placeholder="contact@company.com">
+                                    </div>
+                                    
+                                    <div class="col-md-6">
+                                        <label for="contactPhone" class="form-label">Contact Phone</label>
+                                        <input type="tel" class="form-control" id="contactPhone" name="contactPhone" 
+                                               pattern="[0-9]{10}" placeholder="1234567890">
+                                    </div>
+                                    
+                                    <div class="col-12">
+                                        <label for="benefits" class="form-label">Benefits & Perks</label>
+                                        <textarea class="form-control" id="benefits" name="benefits" rows="3"
+                                                  placeholder="e.g., Certificate of completion, Letter of recommendation, Flexible hours, Free meals..."></textarea>
+                                    </div>
+                                    
+                                    <!-- Terms and Conditions -->
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="terms" name="terms" required>
+                                            <label class="form-check-label" for="terms">
+                                                I confirm that all provided information is accurate and this is a genuine internship opportunity *
+                                            </label>
+                                            <div class="invalid-feedback">
+                                                You must confirm the accuracy of information.
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Submit Buttons -->
+                                    <div class="col-12">
+                                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                                            <button type="reset" class="btn btn-secondary">
+                                                <i class="fas fa-redo me-2"></i>
+                                                Reset
+                                            </button>
+                                            <button type="submit" class="btn btn-info">
+                                                <i class="fas fa-paper-plane me-2"></i>
+                                                Post Internship
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal -->
+    <div class="modal fade" id="successModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-check-circle me-2"></i>
+                        Internship Posted Successfully!
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <i class="fas fa-briefcase fa-4x text-success mb-3"></i>
+                    <h6>Your internship posting has been published!</h6>
+                    <p class="mb-0">Internship ID: <strong id="internshipId"></strong></p>
+                    <p>Students can now view and apply for this internship.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <a href="admin_dashboard.html" class="btn btn-primary">View Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="text-center">
+                <p>&copy; 2024 Smart Internship & Placement Management System. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/internship_post.js"></script>
+</body>
+</html>
